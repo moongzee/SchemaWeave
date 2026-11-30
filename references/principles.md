@@ -1,0 +1,6 @@
+# Domain-first design
+Define scope, stakeholders, authoritative sources, business terms, identity and lifecycle. Express competency questions with expected results before choosing storage. Separate conceptual (meaning), logical (structure), physical (implementation). Record facts, assumptions and unknowns distinctly.
+
+Entity vs attribute: independent identity, lifecycle, reuse, relationships or metadata favor an entity; simple dependent values favor attributes. No single criterion is mandatory. Relationships should be named for their meaning; specify roles, direction, min/max cardinality, optionality, temporal validity and inverse when useful. Model an event separately if it has identity, multiple participants, lifecycle or history. Derive cardinality from business rules, not observed samples. Separate classification, instance membership, part-whole and association.
+
+Record alternatives and tradeoffs; prefer the simplest model that satisfies requirements. Evaluate schema evolution, data quality, queryability, cost, security and explainability. Track provenance, source identifiers, observed time, valid time and transaction time where required. Do not publish proprietary information, credentials, customer data or internal evaluation sets. Use synthetic examples.

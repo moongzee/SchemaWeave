@@ -1,0 +1,15 @@
+# Design record
+- Objective / scope / stakeholders
+- Sources and authorization
+- Facts / assumptions / open questions
+- Glossary and competency questions (ID, expected answer)
+- Conceptual diagram and grain / identity
+- Entity/class and attribute/property dictionary
+- Relationships (source, target, meaning, min/max, optionality, validity)
+- Logical model and alternatives / ADR
+- Physical schema, indexes, access and operational tradeoffs
+- Source-to-target mapping / provenance / temporal semantics
+- Axioms, shapes and inference policy (if needed)
+- Migration and rollback (if needed)
+- Validation matrix (CQ, fixture, query, expected, actual, status)
+- Limitations / risks / next iteration
