@@ -1,3 +1,5 @@
 # Changelog
+## 0.2.0
+Add relational engineering guidance and synthetic examples/tests. Runtime verification pending.
 ## 0.1.0
 Initial domain-first methodology, reference routing, synthetic shopping example, design template and package integrity checks. Domain-specific executable database/ontology tests are not yet implemented.
