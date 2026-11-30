@@ -1,4 +1,6 @@
 # Changelog
+## 0.3.0
+Add graph engineering guidance and synthetic examples/tests. Runtime verification pending.
 ## 0.2.0
 Add relational engineering guidance and synthetic examples/tests. Runtime verification pending.
 ## 0.1.0
