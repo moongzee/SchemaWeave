@@ -1,0 +1,5 @@
+@prefix ex: <https://example.org/schemaweave/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:JacketShape a sh:NodeShape ; sh:targetClass ex:Jacket ;
+ sh:property [ sh:path ex:color ; sh:minCount 1 ; sh:datatype xsd:string ] .
