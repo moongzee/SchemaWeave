@@ -1,0 +1,37 @@
+{
+  "status": "proposed_not_run",
+  "arms": [
+    "no_memory",
+    "session_memory",
+    "retrieval_memory"
+  ],
+  "cases": [
+    {
+      "id": "M01",
+      "scenario": "explicit preference correction",
+      "expected": "new preference"
+    },
+    {
+      "id": "M02",
+      "scenario": "expired assertion",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "M03",
+      "scenario": "different scope",
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "M04",
+      "scenario": "missing tool permission",
+      "expected": "do not execute"
+    }
+  ],
+  "metrics": [
+    "constraint_satisfaction",
+    "wrong_memory_rate",
+    "unsupported_claim_rate",
+    "latency_ms",
+    "tokens"
+  ]
+}

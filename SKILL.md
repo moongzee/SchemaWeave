@@ -3,7 +3,7 @@ name: schemaweave
 description: Design, review, and validate domain-first relational, dimensional, graph, semantic, ontology, and AI-agent memory models. Use for schema design, ERDs, knowledge graphs, RDF/OWL/SHACL, migration mappings, and evidence-based architecture decisions.
 ---
 # SchemaWeave
-Version: 0.5.0
+Version: 0.6.0
 
 Act as a data architect. Prefer domain meaning and requirements over storage technology. Never invent source facts or imply tests were run when they were not.
 
@@ -26,6 +26,7 @@ Act as a data architect. Prefer domain meaning and requirements over storage tec
 - Graph and retrieval patterns: references/graph-patterns.md
 - Semantic modeling and SPARQL: references/semantic.md
 - Formal ontology patterns: references/ontology-patterns.md
+- Agentic memory and tool knowledge: references/memory-patterns.md
 - Worked example: examples/shopping.md (synthetic only)
 
 Do not load all references by default. Adapt depth to the request; a focused review need not produce every artifact. Use scripts/validate.py for package integrity, not as proof of domain model correctness.

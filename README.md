@@ -2,7 +2,7 @@
 
 From Data to Meaning.
 
-A domain-first data modeling and knowledge engineering skill for AI agents. Development version: 0.5.0
+A domain-first data modeling and knowledge engineering skill for AI agents. Development version: 0.6.0
 
 This project contains independently authored, generic design guidance and synthetic examples. It does not include proprietary datasets, internal implementation details or evaluation results.
 

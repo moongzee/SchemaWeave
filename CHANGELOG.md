@@ -1,4 +1,6 @@
 # Changelog
+## 0.6.0
+Add agentic knowledge guidance and synthetic examples/tests. Runtime verification pending.
 ## 0.5.0
 Add ontology engineering guidance and synthetic examples/tests. Runtime verification pending.
 ## 0.4.0
