@@ -1,0 +1,2 @@
+PREFIX ex: <https://example.org/schemaweave/>
+SELECT ?p WHERE { ?p a ex:Jacket ; ex:color "black" ; ex:priceMinor ?price ; ex:currency "KRW" . FILTER(?price < 100000) } ORDER BY ?p

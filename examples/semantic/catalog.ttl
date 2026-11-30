@@ -1,0 +1,6 @@
+@prefix ex: <https://example.org/schemaweave/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:Jacket rdfs:subClassOf ex:Outerwear .
+ex:p1 a ex:Jacket ; ex:color "black" ; ex:priceMinor 90000 ; ex:currency "KRW" .
+ex:p2 a ex:Jacket ; ex:priceMinor 80000 ; ex:currency "KRW" .
