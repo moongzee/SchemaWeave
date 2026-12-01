@@ -33,20 +33,7 @@ AI 에이전트를 위한 도메인 중심 데이터 모델링 및 지식 엔지
 
 ## 설계 아키텍처
 
-```mermaid
-flowchart TD
- A["Domain requirements / CQ"] --> B["Conceptual model"]
- B --> C["Logical model selection"]
- C --> D["Relational / Dimensional"]
- C --> E["Property Graph"]
- C --> F["RDF / Ontology"]
- D --> G["Physical design"]
- E --> G
- F --> G
- G --> H["Validation and evidence"]
- H --> I["Agent-assisted design / retrieval"]
- H -->|Revise| B
-```
+![architecture](docs/assets/diagrams/architecture.svg)
 
 Skill은 필요한 참조 문서만 읽어 설계 결과, 가정, 대안, 질의, 검증 근거를 제공한다. 실제 운영 적용 전에는 사람의 검토가 필요하다.
 

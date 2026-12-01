@@ -5,17 +5,7 @@
 ## 목표
 상품 카탈로그, 가격 이력, 소재 분류, 사용자 선호를 설계하고 관계형/그래프/RDF의 역할을 비교한다.
 
-```mermaid
-flowchart TD
- S["합성 상품 / 가격 / 선호"] --> M["Conceptual model"]
- M --> R["SQL: 거래 / 가격"]
- M --> G["Graph: 관계 탐색"]
- M --> O["Ontology: 의미 및 추론"]
- R --> V["CQ 검증"]
- G --> V
- O --> V
- V --> A["Agent 응답과 근거"]
-```
+![capstone](../assets/diagrams/capstone.svg)
 
 ## 데이터
 p1 검정 재킷 90000 KRW, p2 검정 재킷 120000 KRW, p3 색상 미확인 재킷 80000 KRW. 세 상품은 동일 브랜드라고 가정한다. 고객은 처음 검정을 선호했다가 다음 날 파랑으로 수정했다.

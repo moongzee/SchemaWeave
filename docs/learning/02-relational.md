@@ -9,48 +9,18 @@ Grain은 한 행이 무엇을 뜻하는지 정의한다. Candidate key는 최소
 
 ## 정규화 전후
 
-```mermaid
-flowchart TD
- A["OrderLine: order_id, line_no, product_id, product_name, qty"] -->|product_id determines product_name| B["Product: product_id, product_name"]
- A --> C["OrderLine: order_id, line_no, product_id, qty"]
- B -->|FK| C
-```
+![normalization](../assets/diagrams/normalization.svg)
 
 1NF: 도메인에 맞는 원자적 값. 2NF: 비주요 속성의 후보키 일부에 대한 종속 제거. 3NF: 비자명 FD에서 결정자가 슈퍼키이거나 종속 속성이 주요 속성. BCNF: 모든 비자명 FD의 결정자가 슈퍼키. 무손실 분해와 종속성 보존은 별도로 검증한다.
 
 
-```mermaid
-erDiagram
- ORDERS ||--o{ ORDER_LINE : contains
- PRODUCT ||--o{ ORDER_LINE : references
- ORDERS {
- int id PK
- string ordered_at
- }
- PRODUCT {
- int id PK
- string name
- }
- ORDER_LINE {
- int order_id PK, FK
- int line_no PK
- int product_id FK
- int quantity
- int unit_price_minor
- }
-```
+![relational erd](../assets/diagrams/relational-erd.svg)
 
 가격은 거래 당시 가격이므로 주문 행에 저장해도 의미가 있다. 현재 상품 가격과 구분한다.
 
 ## 차원 모델
 
-```mermaid
-flowchart TD
- F["Fact Sales: 주문 행 Grain"] --- P["Dim Product"]
- F --- C["Dim Customer"]
- F --- D["Dim Date"]
- F --- S["Dim Store"]
-```
+![star schema](../assets/diagrams/star-schema.svg)
 
 판매 금액은 같은 통화 내 합산 가능하지만 비율이나 재고는 모든 축에 합산할 수 없다. SCD2는 유효 기간이 겹치지 않도록 설계하고 사실의 발생 시점 기준으로 조인한다.
 

@@ -4,32 +4,13 @@
 
 ## 세 종류의 지식
 
-```mermaid
-flowchart TD
- D["Domain: 상품 / 분류 / 규칙"] --> R["Context resolution"]
- U["User: 선호 / 요구 / 이력"] --> R
- O["Operational: Tool / Skill / 권한"] --> R
- R --> P["계획 및 검색"]
- P --> V["조건 및 권한 검증"]
- V --> E["실행 결과 / 근거"]
-```
+![agentic knowledge](../assets/diagrams/agentic-knowledge.svg)
 
 도메인 사실, 사용자 진술, 추론된 선호, 실행 상태는 독립적으로 관리한다. Tool이 존재한다는 것과 실행 권한이 있다는 것은 다르다.
 
 ## 시간과 맥락
 
-```mermaid
-sequenceDiagram
- participant U as User
- participant M as Memory
- participant A as Agent
- U->>M: 1일 출근복 검정 선호
- U->>M: 2일 출근복 파랑으로 변경
- A->>M: 3일 출근복 선호 조회
- M-->>A: 파랑, 명시적 최신 정보
- A->>M: 3일 주말복 선호 조회
- M-->>A: UNKNOWN, 다른 범위
-```
+![memory sequence](../assets/diagrams/memory-sequence.svg)
 
 Observation time과 validity time을 분리한다. 철회, 만료, 충돌, 삭제를 고려한다. 현재 구현은 제한적인 정확한 scope 매칭 예제이며 완전한 장기 메모리 시스템은 아니다.
 

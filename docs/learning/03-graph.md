@@ -5,13 +5,7 @@
 ## 구조
 Property Graph는 노드, 방향 있는 관계, 양쪽의 속성으로 표현한다. 노드 Label은 유형을 나타내지만 OWL Class와 동일하지 않다.
 
-```mermaid
-flowchart LR
- C["Customer A"] -->|PURCHASED| P["Product p1"]
- P -->|HAS_BRAND| B["Brand B"]
- P -->|MADE_OF| M["Wool"]
- P -->|IN_CATEGORY| K["Jacket"]
-```
+![property graph](../assets/diagrams/property-graph.svg)
 
 색상은 단순 필터면 Property, 색상 계층 및 상호 관계를 관리하면 Node 후보가 된다. 관계는 방향·카디널리티·중복 정책을 설계한다. 모든 컬럼을 노드로 바꾸면 복잡도만 증가할 수 있다.
 
@@ -27,18 +21,7 @@ RETURN p.id, m.id
 
 ## 하이브리드 검색
 
-```mermaid
-flowchart TD
- Q["사용자 질의"] --> C["의도 및 필수 조건"]
- C --> L["Lexical"]
- C --> D["Dense"]
- C --> G["Graph"]
- L --> R["Rank fusion"]
- D --> R
- G --> R
- R --> V["조건 재검증"]
- V --> E["근거와 결과"]
-```
+![hybrid retrieval](../assets/diagrams/hybrid-retrieval.svg)
 
 RRF는 순위별 점수 1/(k+rank)를 합산한다. 서로 다른 검색 점수의 스케일 차이를 피하지만 정확도를 보장하지 않는다. 미확인 색상을 검정으로 판정하지 않는다.
 

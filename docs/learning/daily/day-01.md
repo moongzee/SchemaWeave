@@ -2,51 +2,30 @@
 
 [학습 목차](../README.md) · [기초 요약](../01-foundations.md)
 
-학습 권장 시간: 90~120분. 모든 사례는 합성 사례이며 학습자의 답변 및 실습 결과는 아직 제출되지 않았다.
+학습 권장 시간: 90~120분. 모든 사례는 합성 사례다. 개인 학습자의 진척도는 공개 문서에 기록하지 않는다.
 
 ## 1. 추상화와 목적
 같은 재킷도 물류에서는 SKU와 재고, 쇼핑에서는 가격과 색상, 추천에서는 스타일과 소재 지식이 중요하다. 모델은 현실의 복제가 아니라 목적에 맞는 추상화다.
 
-```mermaid
-flowchart TD
- R["현실: 재킷"] --> L["물류: SKU / 창고 / 재고"]
- R --> S["쇼핑: 상품 / 가격 / 판매 조건"]
- R --> A["추천: 소재 / 스타일 / 사용자 조건"]
-```
+![abstraction](../../assets/diagrams/abstraction.svg)
 
 데이터 모델에는 구조, 연산, 무결성 규칙이 필요하다. 관계형 모델은 relation과 관계형 연산, property graph는 노드와 관계 탐색, RDF는 triple과 그래프 질의를 제공한다. OWL의 의미적 공리와 SHACL의 검증 규칙은 동일하지 않다.
 
 ## 2. 모델링의 세 수준
-```mermaid
-flowchart TD
- C["Conceptual: 고객, 구매, 상품"] --> L["Logical: 식별자, 속성, 관계, cardinality"]
- L --> P["Physical: DBMS, 타입, 인덱스, 제약 구현"]
-```
+![modeling levels](../../assets/diagrams/modeling-levels.svg)
 개념 모델은 업무 개념과 규칙, 논리 모델은 선택한 모델 계열의 표현 구조, 물리 모델은 실제 엔진의 구현이다. 논리 모델은 반드시 관계형일 필요가 없다.
 
 ## 3. Entity type과 instance, attribute
 상품(Product)은 유형이고 P001은 개별 상품이다. 색상은 해당 상품의 특성이다. 독립 식별, 공통 참조, 별도 생명주기, 자체 메타데이터, 관계 탐색 중 무엇이 필요한지 검토한다. 속성으로 저장할 때의 단순성과 개체로 분리할 때의 관리 비용을 비교한다. 모든 명사가 Entity는 아니다.
 
-```mermaid
-flowchart LR
- A["Product: color=black"] 
- B["Product P001"] -->|HAS_COLOR| C["Color Black"]
- C -->|IN_FAMILY| D["Neutral colors"]
-```
+![entity vs attribute](../../assets/diagrams/entity-vs-attribute.svg)
 
 단순 필터만 필요하면 문자열도 충분하다. 색상 표준, 별칭, 계층을 관리해야 하면 독립 Color 개체를 검토한다.
 
 ## 4. 식별자와 Grain
 상품 스타일(디자인), SKU(색상·사이즈별 판매 단위), Offer(판매자·가격·기간), OrderLine(거래 내 구매 단위)를 구분한다. 상품명은 중복·변경 가능하므로 업무상 유일하다고 보장되지 않으면 키로 쓰지 않는다.
 
-```mermaid
-erDiagram
- PRODUCT ||--o{ SKU : has
- SKU ||--o{ OFFER : marketed_as
- CUSTOMER ||--o{ ORDERS : places
- ORDERS ||--|{ ORDER_LINE : contains
- SKU ||--o{ ORDER_LINE : purchased_as
-```
+![product sku order](../../assets/diagrams/product-sku-order.svg)
 위 모델은 주문에 최소 한 행이 있고 SKU는 하나의 상품에 속한다는 가정이다. 주문 초안이나 공동 브랜드 등 실제 규칙에 따라 달라진다.
 
 ## 5. 관계의 의미와 참여 수
@@ -89,13 +68,7 @@ CQ4: 천연섬유 계열 소재 상품을 찾는다 → Material 분류 및 관�
 | OfferVersion | SKU별 판매 조건의 유효 기간 한 구간 | offer_version_id, sku_id, amount, currency, valid_from, valid_to |
 | Purchase | 고객이 SKU를 구매한 이벤트 한 건 | purchase_id, customer_id, sku_id, purchased_at, quantity |
 
-```mermaid
-erDiagram
- PRODUCT ||--o{ SKU : has
- SKU ||--o{ OFFER_VERSION : priced_by
- CUSTOMER ||--o{ PURCHASE : makes
- SKU ||--o{ PURCHASE : purchased_as
-```
+![offer purchase erd](../../assets/diagrams/offer-purchase-erd.svg)
 
 OfferVersion은 판매자와 판매 채널이 하나라는 가정의 단순한 모델이다. 실제로 동일 Offer의 조건이 반복 변경되고 판매 조건 자체의 식별 및 생명주기가 필요하면 Offer와 OfferVersion을 분리한다. 단순 가격 이력만 필요하면 SKUPriceHistory라는 명칭도 적절하다. 가격은 금액과 통화라는 값이지 반드시 독립 Entity일 필요는 없다.
 
@@ -124,3 +97,6 @@ WHERE sku_id = :sku_id
 - 속성의 소속과 Entity의 grain을 설명할 수 있어야 한다. 분류 자체보다 설계 근거가 중요하다.
 
 상태: 교육용 해설 / 설계 및 SQL 예시 미실행. 학습자 개인의 답변이나 점수는 공개 문서에 기록하지 않는다.
+
+## 10. 전체 모범 답안
+[과제 1~3 해설](day-01-solutions.md)에서 개념 ERD, 논리 설계, 가격 이력 및 검증 질의를 확인한다.

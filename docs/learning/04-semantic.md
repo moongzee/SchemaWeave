@@ -5,12 +5,7 @@
 ## Triple
 RDF는 주어, 술어, 목적어의 트리플로 사실을 표현한다. 자원 식별자는 IRI를 사용하고 문자열이나 숫자는 Literal로 표현할 수 있다.
 
-```mermaid
-flowchart LR
- S["Subject: ex:p1"] -->|ex:color| O["Literal: black"]
- S -->|rdf:type| J["Resource: ex:Jacket"]
- J -->|rdfs:subClassOf| W["Resource: ex:Outerwear"]
-```
+![rdf triples](../assets/diagrams/rdf-triples.svg)
 
 동일한 이름의 상품이 반드시 동일한 개체는 아니다. IRI 정책과 원천 ID 매핑을 분리하고 유사하다는 이유로 owl:sameAs를 사용하지 않는다.
 
@@ -31,14 +26,7 @@ SELECT ?p WHERE { ?p a ex:Jacket ; ex:color "black" . }
 
 ## 데이터 통합
 
-```mermaid
-flowchart LR
- A["Source A: SKU"] --> M["Identity mapping"]
- B["Source B: item_id"] --> M
- M --> I["Stable IRI"]
- I --> T["RDF triples"]
- T --> N["Named graph / provenance policy"]
-```
+![rdf identity](../assets/diagrams/rdf-identity.svg)
 
 Named Graph는 그래프를 구분하는 수단이다. 출처 의미는 별도 정책과 메타데이터로 정의한다.
 

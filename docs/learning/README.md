@@ -4,14 +4,7 @@
 
 하나의 가상 패션 쇼핑 도메인을 관계형, 그래프, RDF, 온톨로지, Agentic Memory로 발전시킨다. 모든 예제는 합성 데이터다. 각 강의는 60~120분 정도를 권장하며 학습 속도에 맞춰 조정한다.
 
-```mermaid
-flowchart LR
- A["01 기초"] --> B["02 관계형"]
- B --> C["03 그래프"]
- C --> D["04 RDF"]
- D --> E["05 온톨로지"]
- E --> F["06 Agentic Memory"]
-```
+![learning roadmap](../assets/diagrams/learning-roadmap.svg)
 
 | 단계 | 강의 | 목표 |
 |---|---|---|

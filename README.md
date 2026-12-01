@@ -33,20 +33,7 @@ Data engineers and architects reviewing schemas, knowledge engineers building gr
 
 ## Architecture
 
-```mermaid
-flowchart TD
- A["Domain requirements / CQ"] --> B["Conceptual model"]
- B --> C["Logical model selection"]
- C --> D["Relational / Dimensional"]
- C --> E["Property Graph"]
- C --> F["RDF / Ontology"]
- D --> G["Physical design"]
- E --> G
- F --> G
- G --> H["Validation and evidence"]
- H --> I["Agent-assisted design / retrieval"]
- H -->|Revise| B
-```
+![architecture](docs/assets/diagrams/architecture.svg)
 
 The skill loads relevant references on demand. Its output is a design proposal with assumptions, alternatives, queries and validation evidence; human review remains necessary.
 
