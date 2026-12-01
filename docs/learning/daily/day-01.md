@@ -76,3 +76,51 @@ CQ4: 천연섬유 계열 소재 상품을 찾는다 → Material 분류 및 관�
 왜 Entity인지, 한 레코드의 의미가 무엇인지, 관계 수의 근거가 무엇인지, 어떤 질문을 해결하는지 설명할 수 있어야 한다. 모델을 실제 데이터와 질의로 검증하기 전에는 완성되었다고 판단하지 않는다.
 
 심화 참고: [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html), [기존 설계 원칙](../../../references/principles.md). 외부 문서 전체의 최신 상태는 별도로 검증하지 않았다.
+
+## 9. 실습 해설: 가격과 판매 조건의 분리
+
+다음은 합성 시나리오에 대한 하나의 적절한 설계안이며 유일한 정답은 아니다. 고객, 상품, SKU, 판매 조건, 구매 이벤트를 Entity로 두고 색상, 사이즈, 가격, 구매 날짜, 구매 수량을 Attribute로 두는 단순 모델을 사용할 수 있다.
+
+| Entity | Grain | 주요 속성 / 참조 |
+|---|---|---|
+| Customer | 고객 한 명 | customer_id |
+| Product | 상품 디자인 하나 | product_id |
+| SKU | 판매 가능한 옵션 조합 하나 | sku_id, product_id, color, size |
+| OfferVersion | SKU별 판매 조건의 유효 기간 한 구간 | offer_version_id, sku_id, amount, currency, valid_from, valid_to |
+| Purchase | 고객이 SKU를 구매한 이벤트 한 건 | purchase_id, customer_id, sku_id, purchased_at, quantity |
+
+```mermaid
+erDiagram
+ PRODUCT ||--o{ SKU : has
+ SKU ||--o{ OFFER_VERSION : priced_by
+ CUSTOMER ||--o{ PURCHASE : makes
+ SKU ||--o{ PURCHASE : purchased_as
+```
+
+OfferVersion은 판매자와 판매 채널이 하나라는 가정의 단순한 모델이다. 실제로 동일 Offer의 조건이 반복 변경되고 판매 조건 자체의 식별 및 생명주기가 필요하면 Offer와 OfferVersion을 분리한다. 단순 가격 이력만 필요하면 SKUPriceHistory라는 명칭도 적절하다. 가격은 금액과 통화라는 값이지 반드시 독립 Entity일 필요는 없다.
+
+| SKU | 금액 (KRW) | valid_from (11월) | valid_to (11월, 미포함) |
+|---|---:|---|---|
+| S01 | 90000 | 1일 | 10일 |
+| S01 | 80000 | 10일 | NULL |
+
+유효 기간은 [start,end)로 가정한다. 동일 SKU·판매자·채널·가격 유형에서 단일 활성 가격을 요구한다면 기간 중복을 막아야 한다. NULL 종료일은 이 예제에서 열린 기간을 의미하며 미래의 변경이 없음을 보장하지 않는다. 정정 입력의 기록 시점을 별도로 관리해야 한다면 transaction time도 고려한다.
+
+```sql
+SELECT amount, currency
+FROM offer_version
+WHERE sku_id = :sku_id
+  AND valid_from <= :as_of
+  AND (valid_to IS NULL OR :as_of < valid_to);
+```
+
+위 질의는 단일 가격 범위와 기간 무중복 규칙을 전제로 한 예시이며 실행하지 않았다.
+
+구매 이벤트의 grain이 단일 SKU 거래라는 가정에서 구매 날짜와 수량은 Purchase의 속성이다. 여러 SKU를 한 주문에 담을 수 있는 경우 Order와 OrderLine을 분리하고 수량을 OrderLine에 둔다. 실제 거래 가격은 판매 가격과 구분한다. 과거 결제액과 재고는 주어진 데이터만으로 확정할 수 없다.
+
+### 설계 판단 연습
+- 색상 별칭과 계층이 필요해지면 Color Entity를 검토한다. 단순 표준화만 필요하면 코드나 제약조건으로도 해결할 수 있다.
+- 기간 경계(10일), 시작일 이전, 중복 기간, 가격 공백, 반복 구매를 검증 대상으로 정의한다.
+- 속성의 소속과 Entity의 grain을 설명할 수 있어야 한다. 분류 자체보다 설계 근거가 중요하다.
+
+상태: 교육용 해설 / 설계 및 SQL 예시 미실행. 학습자 개인의 답변이나 점수는 공개 문서에 기록하지 않는다.
