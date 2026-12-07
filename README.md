@@ -62,14 +62,21 @@ For an existing clone, use `git -C "$HOME/Projects/SchemaWeave" pull --ff-only` 
 
 ## Learning path
 The first edition of the illustrated lessons is written in Korean with English technical terms. Read them sequentially or jump to a topic. Each includes a diagram, design decisions and exercises.
-| Module | Lesson | Practice |
+| Chapter | Lesson | Practice |
 |---|---|---|
-| 1 | [Foundations](docs/learning/01-foundations.md) | Conceptual model / CQ |
-| 2 | [Relational & dimensional](docs/learning/02-relational.md) | SQL / ERD / SCD |
-| 3 | [Property graph](docs/learning/03-graph.md) | Cypher / RRF |
-| 4 | [Semantic modeling](docs/learning/04-semantic.md) | Turtle / SPARQL |
-| 5 | [Ontology & reasoning](docs/learning/05-ontology.md) | OWL / SHACL |
-| 6 | [Agentic knowledge](docs/learning/06-agentic.md) | Memory / evaluation |
+| 01 | [Data Modeling Foundations](docs/learning/01-foundations.md) | Conceptual models / CQ |
+| 02 | [Entity-Relationship Modeling](docs/learning/er-modeling.md) | Chen / IE |
+| 03 | [Identity & Relationship Design](docs/learning/identity-relationships.md) | Identity / participation |
+| 04 | [ER-to-Relational Mapping](docs/learning/er-mapping.md) | Mapping rules |
+| 05 | [Functional Dependency & Relational Theory](docs/learning/functional-dependency.md) | FD / closure |
+| 06 | [Normalization](docs/learning/normalization.md) | 1NF–BCNF |
+| 07 | [Lossless Decomposition & Model Validation](docs/learning/lossless-decomposition.md) | Lossless join |
+| 08 | [Dimensional Modeling](docs/learning/02-relational.md) | Fact / dimension |
+| 09 | [Graph Data Modeling](docs/learning/03-graph.md) | Cypher / traversal |
+| 10 | [Semantic Data Modeling](docs/learning/04-semantic.md) | RDF / SPARQL |
+| 11 | [Ontology Engineering](docs/learning/05-ontology.md) | OWL / SHACL |
+| 12 | [Knowledge Graph Engineering](docs/learning/knowledge-graph.md) | Provenance / integration |
+| 13 | [Agentic Memory & Knowledge Architecture](docs/learning/06-agentic.md) | Memory / tools |
 
 [Learning index and primary references](docs/learning/README.md)
 
@@ -85,7 +92,7 @@ python scripts/validate.py
 python -m unittest discover -s tests -v
 ```
 
-The suite defines 18 unit tests. Missing optional dependencies can cause skips; check the output. SQLite tests do not prove PostgreSQL compatibility, Cypher requires a separate Neo4j integration run, OWL RL is not a complete DL reasoner. Full execution at this revision has not been independently verified.
+The suite defines 24 unit tests. Missing optional dependencies can cause skips; check the output. SQLite tests do not prove PostgreSQL compatibility, Cypher requires a separate Neo4j integration run, OWL RL is not a complete DL reasoner. Full execution at this revision has not been independently verified.
 
 ## Repository layout
 

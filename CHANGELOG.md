@@ -1,4 +1,6 @@
 # Changelog
+## Unreleased — documentation
+Expand the public Academy to 13 topic-based chapters, add ER notation, mapping, functional dependency, normalization, lossless decomposition, knowledge graph guidance, original SVG assets and a synthetic SQL exercise with six tests. Runtime verification pending.
 ## 0.6.0
 Add agentic knowledge guidance and synthetic examples/tests. Runtime verification pending.
 ## 0.5.0

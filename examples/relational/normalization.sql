@@ -1,0 +1,12 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE raw_request(request_id TEXT NOT NULL,asset_id TEXT NOT NULL,requested_at TEXT NOT NULL,requester_id TEXT NOT NULL,requester_name TEXT NOT NULL,asset_name TEXT NOT NULL,quantity INTEGER NOT NULL,PRIMARY KEY(request_id,asset_id));
+INSERT INTO raw_request VALUES ('R1','A1','2026-01-01','U1','Alex','Monitor',2),('R1','A2','2026-01-01','U1','Alex','Keyboard',1),('R2','A1','2026-01-02','U1','Alex','Monitor',1);
+CREATE TABLE requester(requester_id TEXT PRIMARY KEY NOT NULL,requester_name TEXT NOT NULL);
+CREATE TABLE asset(asset_id TEXT PRIMARY KEY NOT NULL,asset_name TEXT NOT NULL);
+CREATE TABLE request(request_id TEXT PRIMARY KEY NOT NULL,requested_at TEXT NOT NULL,requester_id TEXT NOT NULL REFERENCES requester(requester_id));
+CREATE TABLE request_line(request_id TEXT NOT NULL REFERENCES request(request_id),asset_id TEXT NOT NULL REFERENCES asset(asset_id),quantity INTEGER NOT NULL CHECK(quantity>0),PRIMARY KEY(request_id,asset_id));
+INSERT INTO requester SELECT DISTINCT requester_id,requester_name FROM raw_request;
+INSERT INTO asset SELECT DISTINCT asset_id,asset_name FROM raw_request;
+INSERT INTO request SELECT DISTINCT request_id,requested_at,requester_id FROM raw_request;
+INSERT INTO request_line SELECT request_id,asset_id,quantity FROM raw_request;
+CREATE VIEW reconstructed_request AS SELECT r.request_id,l.asset_id,r.requested_at,r.requester_id,u.requester_name,a.asset_name,l.quantity FROM request r JOIN requester u ON r.requester_id=u.requester_id JOIN request_line l ON r.request_id=l.request_id JOIN asset a ON l.asset_id=a.asset_id;

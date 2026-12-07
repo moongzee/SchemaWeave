@@ -1,19 +1,26 @@
-# SchemaWeave 학습 가이드
+# SchemaWeave Academy — Data Modeling & Knowledge Engineering
 
 [프로젝트 홈](../../README.ko.md) | [English README](../../README.md)
 
-하나의 가상 패션 쇼핑 도메인을 관계형, 그래프, RDF, 온톨로지, Agentic Memory로 발전시킨다. 모든 예제는 합성 데이터다. 각 강의는 60~120분 정도를 권장하며 학습 속도에 맞춰 조정한다.
+데이터 모델링 기초부터 관계형 이론, 그래프, RDF, 온톨로지 및 Agentic Knowledge까지 단계적으로 학습한다. 가상 쇼핑 및 자산 관리 등 독립적인 합성 사례를 활용한다. 모든 예제는 합성 데이터다. 각 강의는 60~120분 정도를 권장하며 학습 속도에 맞춰 조정한다.
 
 ![learning roadmap](../assets/diagrams/learning-roadmap.svg)
 
-| 단계 | 강의 | 목표 |
+| Chapter | 학습 주제 | 목표 |
 |---|---|---|
-| 1 | [데이터 모델링의 기초](01-foundations.md) | 개체와 관계 구분 |
-| 2 | [관계형 및 차원 모델링](02-relational.md) | 키·정규화·Grain |
-| 3 | [그래프 데이터 모델링](03-graph.md) | 노드·관계·탐색 |
-| 4 | [RDF와 SPARQL](04-semantic.md) | 트리플·IRI·질의 |
-| 5 | [온톨로지와 추론](05-ontology.md) | 공리·추론·검증 |
-| 6 | [Agentic Memory와 지식 설계](06-agentic.md) | 메모리·도구·평가 |
+| 01 | [데이터 모델링 기초](01-foundations.md) | 개념·논리·물리 모델, Grain |
+| 02 | [ER 모델과 표기법](er-modeling.md) | Chen, IE, 속성 유형 |
+| 03 | [식별자와 관계 설계](identity-relationships.md) | 약한 개체, 참여, ISA |
+| 04 | [ER 모델의 관계형 사상](er-mapping.md) | 7단계 사상 |
+| 05 | [함수 종속성과 관계형 이론](functional-dependency.md) | Armstrong 공리, 폐포, 후보키 |
+| 06 | [정규화](normalization.md) | 이상현상, 1NF~BCNF |
+| 07 | [무손실 분해 및 검증](lossless-decomposition.md) | 무손실, 종속성 보존 |
+| 08 | [차원 모델링](02-relational.md) | Fact, Dimension, SCD |
+| 09 | [그래프 데이터 모델링](03-graph.md) | Node, Edge, Cypher |
+| 10 | [시맨틱 데이터 모델링](04-semantic.md) | RDF, SPARQL |
+| 11 | [온톨로지 엔지니어링](05-ontology.md) | OWL, SHACL, Reasoning |
+| 12 | [지식 그래프 엔지니어링](knowledge-graph.md) | 통합, 출처, 검증 |
+| 13 | [Agentic Memory와 지식 아키텍처](06-agentic.md) | Memory, Tool, Skill |
 
 ## 일별 심화 학습
 - [DAY 01 — 데이터 모델링의 본질과 Entity 설계](daily/day-01.md)
@@ -42,3 +49,6 @@
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 
 문서는 독립적으로 작성한 학습 초안이다. 외부 링크는 심화 학습을 위한 참고 목록이며 모든 페이지의 최신 상태를 개별 검증한 것은 아니다.
+
+## 관계형 심화 실습
+[정규화 SQL 실습](../../examples/relational/normalization.sql) · [검증 테스트](../../tests/test_normalization.py)

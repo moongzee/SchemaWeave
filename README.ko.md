@@ -62,14 +62,21 @@ Competency Question을 정의하고 관계형과 그래프 모델을 비교한 �
 
 ## 학습 로드맵
 한국어 설명과 영어 기술 용어를 병기했다. 각 강의는 개념, 도식, 설계 판단, 실습 및 연습문제로 구성된다.
-| 단계 | 강의 | 실습 |
+| Chapter | 학습 주제 | 실습 |
 |---|---|---|
-| 1 | [데이터 모델링의 기초](docs/learning/01-foundations.md) | Conceptual model / CQ |
-| 2 | [관계형 및 차원 모델링](docs/learning/02-relational.md) | SQL / ERD / SCD |
-| 3 | [그래프 데이터 모델링](docs/learning/03-graph.md) | Cypher / RRF |
-| 4 | [RDF와 SPARQL](docs/learning/04-semantic.md) | Turtle / SPARQL |
-| 5 | [온톨로지와 추론](docs/learning/05-ontology.md) | OWL / SHACL |
-| 6 | [Agentic Memory와 지식 설계](docs/learning/06-agentic.md) | Memory / evaluation |
+| 01 | [데이터 모델링 기초](docs/learning/01-foundations.md) | 개념·논리·물리 모델, Grain |
+| 02 | [ER 모델과 표기법](docs/learning/er-modeling.md) | Chen, IE, 속성 유형 |
+| 03 | [식별자와 관계 설계](docs/learning/identity-relationships.md) | 약한 개체, 참여, ISA |
+| 04 | [ER 모델의 관계형 사상](docs/learning/er-mapping.md) | 7단계 사상 |
+| 05 | [함수 종속성과 관계형 이론](docs/learning/functional-dependency.md) | Armstrong 공리, 폐포, 후보키 |
+| 06 | [정규화](docs/learning/normalization.md) | 이상현상, 1NF~BCNF |
+| 07 | [무손실 분해 및 검증](docs/learning/lossless-decomposition.md) | 무손실, 종속성 보존 |
+| 08 | [차원 모델링](docs/learning/02-relational.md) | Fact, Dimension, SCD |
+| 09 | [그래프 데이터 모델링](docs/learning/03-graph.md) | Node, Edge, Cypher |
+| 10 | [시맨틱 데이터 모델링](docs/learning/04-semantic.md) | RDF, SPARQL |
+| 11 | [온톨로지 엔지니어링](docs/learning/05-ontology.md) | OWL, SHACL, Reasoning |
+| 12 | [지식 그래프 엔지니어링](docs/learning/knowledge-graph.md) | 통합, 출처, 검증 |
+| 13 | [Agentic Memory와 지식 아키텍처](docs/learning/06-agentic.md) | Memory, Tool, Skill |
 
 [전체 학습 가이드 및 참고 문헌](docs/learning/README.md)
 
@@ -85,7 +92,7 @@ python scripts/validate.py
 python -m unittest discover -s tests -v
 ```
 
-총 18개 단위 테스트가 정의되어 있다. 의존성이 없으면 일부 테스트가 건너뛰어질 수 있으므로 출력 결과를 확인한다. SQLite 검증이 PostgreSQL 동작을 보장하지 않으며, Cypher는 별도 Neo4j 통합 테스트가 필요하다. OWL RL은 완전한 DL 추론기가 아니다. 현재 전체 테스트 실행은 독립적으로 확인되지 않았다.
+총 24개 단위 테스트가 정의되어 있다. 의존성이 없으면 일부 테스트가 건너뛰어질 수 있으므로 출력 결과를 확인한다. SQLite 검증이 PostgreSQL 동작을 보장하지 않으며, Cypher는 별도 Neo4j 통합 테스트가 필요하다. OWL RL은 완전한 DL 추론기가 아니다. 현재 전체 테스트 실행은 독립적으로 확인되지 않았다.
 
 ## 저장소 구조
 
